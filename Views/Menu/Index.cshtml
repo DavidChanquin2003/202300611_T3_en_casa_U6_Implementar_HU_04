@@ -1,0 +1,31 @@
+@model List<PideYaMenu.Models.Producto>
+
+@{
+    ViewData["Title"] = "Menú del Día";
+}
+
+<div class="container mt-4">
+    <h2>Menú Disponible</h2>
+    <p class="text-muted">Productos activos disponibles para pedir hoy.</p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No hay productos disponibles en este momento.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Nombre</h5>
+                            <p class="card-text fw-bold text-success">Q @item.Precio.ToString("0.00")</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
